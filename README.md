@@ -10,6 +10,17 @@ The application itself is written in Arabic and laid out right to left, because 
 
 ---
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Students](docs/screenshots/students.png) | ![Subscriptions](docs/screenshots/subscriptions.png) |
+| **Students** — register a student with guardian contact details, search, archive | **Subscriptions** — monthly fee, start and end date, active or paused |
+| ![Expenses](docs/screenshots/expenses.png) | ![Homework](docs/screenshots/homework.png) |
+| **Expenses** — every expense categorised, voidable with a reason kept | **Homework** — assign to a group and follow each student's submission |
+
+Every screen is Arabic and right to left, and the whole program runs offline on one local database.
+
 ## Why it exists
 
 A private tutor in Egypt or the Gulf usually runs a real business alone: three or four groups, sixty students, monthly fees collected in cash, a parent asking for a grade report, and an exam every other week. The tools available are either school management systems built for institutions, or a notebook.
