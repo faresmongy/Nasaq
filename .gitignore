@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local secrets and private data
+.env
+*.db
+*.db-wal
+*.db-shm
+backups/
+logs/
+*.log
+
+# Build outputs
+build/
+dist/
+*.spec
