@@ -37,6 +37,11 @@ Every screen is Arabic and right to left, and the whole program runs offline on 
 | [Screens and features](docs/features.md) | Each screen in the application and what it does |
 | [A day in the life](docs/day-in-the-life.md) | One teaching day, from the dashboard to the month-end report |
 | [User guide](docs/user-guide.md) | Step by step: add a student, create a group, enrol, schedule, take a payment, read the month |
+| [Installation](docs/installation.md) | Prerequisites, install, first run, where the database lives, moving to another machine |
+| [Accounts and roles](docs/roles-and-permissions.md) | The three roles, what each can do, and what the published material demonstrates |
+| [Security](docs/security.md) | How passwords are stored, and the plain statement that the database is not encrypted |
+| [Backup and restore](docs/backup-and-restore.md) | What is documented, and the failure path that is not |
+| [Licensing](docs/licensing.md) | How the licence check works, and the usage terms still to be supplied |
 | [Architecture and data model](docs/architecture.md) | The stack, the architecture diagram, the ER diagram, data flow, storage and recovery |
 
 The two diagrams in the architecture document are Mermaid, so GitHub renders them in place.
@@ -79,7 +84,7 @@ The engine deliberately handles fixed monthly fees only. It does not generate a 
 | Payments, expenses, financial reports | ✔ | ✔ | ✘ |
 | Accounts, audit log, backup and restore | ✔ | ✘ | ✘ |
 
-The restrictions are enforced in the data layer as well as the interface: a save or void of a financial record is refused for an unauthorised account even if someone bypasses the UI. New accounts start as "teacher" and need the admin to approve them.
+The restrictions are enforced in the data layer as well as the interface: a save or void of a financial record is refused for an unauthorised account even if someone bypasses the UI. New accounts start as "teacher" and need the admin to approve them. [docs/roles-and-permissions.md](docs/roles-and-permissions.md) marks which of these are visible in the published material.
 
 ## Engineering
 
@@ -88,29 +93,29 @@ The restrictions are enforced in the data layer as well as the interface: a save
 - **Schema versioning with safe upgrades.** The schema version lives in a `TutorSchemaMeta` table. When an older database is opened, the app takes a safety copy with SQLite's online backup API before adding the new columns and indexes, then upgrades in place.
 - **Backups that survive the app being open.** Backups use SQLite's online backup API rather than copying the file, so they are correct while the program is running with WAL enabled. Restore refuses any file that is not a Nasaq database with an active admin account, and the app closes after a restore so it reopens on the restored data.
 - **Security.** Passwords are stored as PBKDF2-SHA256 hashes with 600,000 iterations and are re-hashed on the next successful sign-in when the parameters change. Five failed attempts lock the account for five minutes. The first admin account is issued a one-time recovery key in `XXXX-XXXX-XXXX-XXXX-XXXX` form, stored only as a hash; using it issues a fresh one. There is deliberately no back door if both the key and the password are lost: the answer is an older backup.
-- **Licensing.** A 14-day trial, then an Ed25519-signed licence key bound to the machine id (or `ANY`), timed or permanent. Only the public key ships inside the application, so a customer cannot mint a key from their copy. Timed licences and the trial are protected against clock rollback, and the user is warned 14 days before expiry. This is a deterrent against casual copying, not DRM against someone who patches the binary.
+- **Licensing.** A 14-day trial, then an Ed25519-signed licence key bound to the machine id (or `ANY`), timed or permanent. Only the public key ships inside the application, so the holder of a copy cannot mint a key from it. Timed licences and the trial are protected against clock rollback, and the user is warned 14 days before expiry. This is a deterrent against casual copying, not DRM against someone who patches the binary.
 - **Arabic-first interface.** Every screen is right to left, uses the Tajawal font bundled inside the program rather than installed on the machine, and reflows its forms from three columns to two to one as the window narrows.
 - **One brand source.** The product name and logo live in one module, so renaming the product changes every window, report and email without touching the rest of the code.
-- **Packaging.** PyInstaller builds the executable, Inno Setup builds the Arabic installer, and the version number has a single source. Data, logs and the licence live under `%LOCALAPPDATA%`, so installing or uninstalling never touches a customer's database, and updating means installing the newer version over the old one.
+- **Packaging.** PyInstaller builds the executable, Inno Setup builds the Arabic installer, and the version number has a single source. Data, logs and the licence live under `%LOCALAPPDATA%`, so installing or uninstalling never touches the centre's database, and updating means installing the newer version over the old one.
 - **65 automated tests** with pytest, covering the data layer, the tutor database, sign-in and lockout, roles and permissions, backup and restore, financial voiding, search, and a UI smoke suite that runs headless (xvfb on Linux, a real screen on Windows).
 
 ### An honest note on the security model
 
-The database file itself is not encrypted. Nasaq protects accounts and permissions inside the application, but anyone holding a copy of the `.db` file can read it. The deployment guidance is to turn on BitLocker or device encryption and a Windows account password on every machine, and to keep the second backup folder somewhere safe. In-app database encryption would need SQLCipher, which this version does not use.
+The database file itself is not encrypted. Nasaq protects accounts and permissions inside the application, but anyone holding a copy of the `.db` file can read it. The deployment guidance is to turn on BitLocker or device encryption and a Windows account password on every machine, and to keep the second backup folder somewhere safe. In-app database encryption would need SQLCipher, which this version does not use. [docs/security.md](docs/security.md) sets out the password storage and the data-at-rest position in full.
 
 ## Release checklist
 
-Shipping a version of Nasaq means: running the test suite, installing on a clean Windows machine, exercising sign-in, licence activation, recovery key, backup and restore, generating a report card PDF, and signing the installer with a code-signing certificate so Windows does not greet each customer with a SmartScreen warning.
+Shipping a version of Nasaq means: running the test suite, installing on a clean Windows machine, exercising sign-in, licence activation, recovery key, backup and restore, generating a report card PDF, and signing the installer with a code-signing certificate so Windows does not greet the buyer with a SmartScreen warning.
 
 ## Status
 
-Version 1.0.4. In use for day-to-day tutoring administration: students, groups, subscriptions, sessions, attendance, exams, payments and report cards.
+Version 1.0.4. In daily use in the centre it was built for, covering students, groups, subscriptions, sessions, attendance, exams, payments and report cards.
 
 ## Licence
 
 Nasaq is proprietary software, licensed per tutoring business. The source code is not public; it is available on request for evaluation or licensing, along with the vendor tool that issues licence keys.
 
-This repository exists to document the product: what it does, how it is built, and what it guarantees. For licensing, a demo, or the source, open an issue or contact the author.
+This repository exists to document the product: what it does, how it is built, and what it guarantees. The usage terms a buyer is granted (machines covered, term, updates, transfer and refunds) are not published here; they are supplied by the author. [docs/licensing.md](docs/licensing.md) sets out what the repository does and does not state. For licensing, a demo, or the source, open an issue or contact the author.
 
 ---
 
