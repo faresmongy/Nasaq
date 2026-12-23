@@ -12,11 +12,11 @@ The application itself is written in Arabic and laid out right to left, because 
 
 ## Demo
 
-A screen recording of Nasaq running on Windows: the sign-in screen, then the dashboard, the groups screen and the homework screen. The preview below is the first eight seconds of it.
+A screen recording of Nasaq running on Windows: the dashboard, then the groups screen and the student subscriptions screen.
 
 [Watch the full demo, 53 seconds](docs/demo/nasaq-demo.mp4)
 
-![Nasaq sign-in screen: an Arabic login form for the tutoring management dashboard](docs/demo/nasaq-preview.gif)
+![Nasaq dashboard: the Arabic tutoring dashboard with the day's figures, then the groups and the student subscriptions screens](docs/demo/nasaq-dashboard.gif)
 
 ## Screenshots
 
