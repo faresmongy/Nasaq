@@ -1,6 +1,6 @@
 # Licensing
 
-Nasaq is proprietary software. This page describes how the licence check works, as far as the repository documents it, and what the repository does and does not say about what a buyer may do with the software.
+Nasaq is proprietary software. This page describes how the licence check works, as far as the repository documents it, and the terms a licence is sold under.
 
 ## How the licence check works
 
@@ -8,6 +8,7 @@ From the README's engineering notes:
 
 - **A trial first.** A new installation runs as a 14-day trial.
 - **A signed licence key.** After the trial, the application requires a licence key signed with Ed25519 and bound to the machine id, or to `ANY` so the key is not tied to one machine. A key can be timed or permanent.
+The terms allow activation on up to two of the tutor's machines, so a key may cover both.
 - **Only the public key ships.** The private key stays with the author, so the holder of a copy of the application cannot mint a key from it.
 - **Clock rollback protection.** Timed licences and the trial are protected against moving the system clock backwards.
 - **A warning before expiry.** The user is warned 14 days before a timed licence expires.
@@ -15,21 +16,18 @@ From the README's engineering notes:
 
 The licence check verifies a key. It does not encrypt the database, and it does not prevent someone with the database file from reading it (see [the security notes](security.md)).
 
-## What a buyer gets
+## The terms
 
-The repository does not state the terms. The only statement of rights in the repository is the `LICENSE` file, which says that Nasaq is proprietary software licensed per tutoring business, that the repository documents the product without containing the source code, and that nothing in the repository grants a licence to the software itself. It gives an address for licensing, a demo, or the source.
+These are the terms a licence is sold under.
 
-Everything a buyer would normally be told before paying is therefore missing from the repository:
+- **One licence, one tutor.** A licence covers a single tutor. It does not cover a centre, a team, or a group of tutors sharing the software.
+- **Up to two machines.** The tutor may activate the licence on up to two machines of their own, so a desktop and a laptop both work.
+- **Perpetual for the version purchased.** The licence does not expire for the major version it was bought for, and updates within that major version are included. A future major version may be a separate purchase.
+- **A lapsed licence leaves the data readable.** If a licence expires or lapses, the software keeps working in read-only mode: the tutor can still open it, read everything, and export their data, but cannot add or edit records. The data is never locked away from them. This is the point buyers ask about, so it is stated plainly here.
+- **No transfer.** A licence is not transferable to another person without the author's agreement.
+- **A 14-day trial** before a licence is required.
 
-- how many machines one licence covers, and what happens when the machine is replaced;
-- whether the licence is per centre, per tutor or per machine;
-- the term of a timed licence and what the buyer may do when it expires, including whether the data stays readable;
-- whether updates and support are included, and for how long;
-- what happens to the data if the licence is not renewed;
-- whether the licence can be transferred if the centre is sold;
-- the refund and cancellation position.
-
-**Licence terms to be supplied by the author.** Until he provides them, this page states only what the application does and what the `LICENSE` file says, and it makes no promise on his behalf.
+These terms say nothing about support arrangements beyond updates, refunds, or invoicing. Ask the author for those; nothing in this repository should be read as granting them.
 
 ## What the repository does not publish
 
