@@ -29,6 +29,19 @@ A screen recording of Nasaq running on Windows: the dashboard, then the groups s
 
 Every screen is Arabic and right to left, and the whole program runs offline on one local database.
 
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [The problem](docs/problem.md) | What running a centre on paper and WhatsApp costs, and what Nasaq replaces |
+| [Screens and features](docs/features.md) | Each screen in the application and what it does |
+| [A day in the life](docs/day-in-the-life.md) | One teaching day, from the dashboard to the month-end report |
+| [Architecture and data model](docs/architecture.md) | The stack, the architecture diagram, the ER diagram, data flow, storage and recovery |
+
+The two diagrams in the architecture document are Mermaid, so GitHub renders them in place.
+
+---
+
 ## Why it exists
 
 A private tutor in Egypt or the Gulf usually runs a real business alone: three or four groups, sixty students, monthly fees collected in cash, a parent asking for a grade report, and an exam every other week. The tools available are either school management systems built for institutions, or a notebook.
