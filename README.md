@@ -6,7 +6,9 @@ Nasaq is a Windows desktop program for private tutors and small tutoring centres
 
 The application itself is written in Arabic and laid out right to left, because that is the language its users teach and invoice in.
 
-> **This repository documents the product. It does not contain the source code.** Nasaq is proprietary software licensed to tutoring businesses. The source is available on request: see [Licence](#licence).
+The window title reads **إدارة المركز الخصوصي** (private centre administration) because that is the setting the software is built for. The author develops the software; he does not own or operate a tutoring centre.
+
+> **This repository documents the product. It does not contain the source code.** Nasaq is proprietary software, licensed per tutor. The source is available on request: see [Licence](#licence).
 
 ---
 
@@ -93,7 +95,7 @@ The restrictions are enforced in the data layer as well as the interface: a save
 - **Schema versioning with safe upgrades.** The schema version lives in a `TutorSchemaMeta` table. When an older database is opened, the app takes a safety copy with SQLite's online backup API before adding the new columns and indexes, then upgrades in place.
 - **Backups that survive the app being open.** Backups use SQLite's online backup API rather than copying the file, so they are correct while the program is running with WAL enabled. Restore refuses any file that is not a Nasaq database with an active admin account, and the app closes after a restore so it reopens on the restored data.
 - **Security.** Passwords are stored as PBKDF2-SHA256 hashes with 600,000 iterations and are re-hashed on the next successful sign-in when the parameters change. Five failed attempts lock the account for five minutes. The first admin account is issued a one-time recovery key in `XXXX-XXXX-XXXX-XXXX-XXXX` form, stored only as a hash; using it issues a fresh one. There is deliberately no back door if both the key and the password are lost: the answer is an older backup.
-- **Licensing.** A 14-day trial, then an Ed25519-signed licence key bound to the machine id (or `ANY`), timed or permanent. Only the public key ships inside the application, so the holder of a copy cannot mint a key from it. Timed licences and the trial are protected against clock rollback, and the user is warned 14 days before expiry. This is a deterrent against casual copying, not DRM against someone who patches the binary.
+- **Licensing.** A 14-day trial, then an Ed25519-signed licence key bound to the machine id (or `ANY`), timed or permanent; one licence covers one tutor and up to two of their machines. Only the public key ships inside the application, so the holder of a copy cannot mint a key from it. Timed licences and the trial are protected against clock rollback, and the user is warned 14 days before expiry. This is a deterrent against casual copying, not DRM against someone who patches the binary.
 - **Arabic-first interface.** Every screen is right to left, uses the Tajawal font bundled inside the program rather than installed on the machine, and reflows its forms from three columns to two to one as the window narrows.
 - **One brand source.** The product name and logo live in one module, so renaming the product changes every window, report and email without touching the rest of the code.
 - **Packaging.** PyInstaller builds the executable, Inno Setup builds the Arabic installer, and the version number has a single source. Data, logs and the licence live under `%LOCALAPPDATA%`, so installing or uninstalling never touches the centre's database, and updating means installing the newer version over the old one.
@@ -109,13 +111,13 @@ Shipping a version of Nasaq means: running the test suite, installing on a clean
 
 ## Status
 
-Version 1.0.4. In daily use in the centre it was built for, covering students, groups, subscriptions, sessions, attendance, exams, payments and report cards.
+Version 1.0.4. Covers students, groups, subscriptions, sessions, attendance, exams, payments and report cards.
 
 ## Licence
 
-Nasaq is proprietary software, licensed per tutoring business. The source code is not public; it is available on request for evaluation or licensing, along with the vendor tool that issues licence keys.
+Nasaq is proprietary software, licensed per tutor. The source code is not public; it is available on request for evaluation or licensing, along with the vendor tool that issues licence keys.
 
-This repository exists to document the product: what it does, how it is built, and what it guarantees. The usage terms a buyer is granted (machines covered, term, updates, transfer and refunds) are not published here; they are supplied by the author. [docs/licensing.md](docs/licensing.md) sets out what the repository does and does not state. For licensing, a demo, or the source, open an issue or contact the author.
+This repository exists to document the product: what it does, how it is built, and what it guarantees. A licence covers one tutor and activates on up to two of that tutor's machines. It is perpetual for the major version purchased, with updates inside that major version included. If a licence lapses, the software keeps working in read-only mode, so the tutor can still open it, read the data and export it. The full terms are in [docs/licensing.md](docs/licensing.md). For licensing, a demo, or the source, open an issue or contact the author.
 
 ---
 

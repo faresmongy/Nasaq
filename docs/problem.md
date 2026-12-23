@@ -39,4 +39,4 @@ If you have never seen the application, the shortest description is this: it is 
 
 ## Where it came from
 
-Nasaq was built by a tutor to run his own centre, and it is used there for day-to-day administration. It is proprietary software licensed per tutoring business, which is why this repository documents the product without publishing its source code.
+Nasaq is proprietary software developed and licensed by its author. It is built for private tutors and small centres, and a licence covers one tutor. This repository documents the product without publishing its source code.
