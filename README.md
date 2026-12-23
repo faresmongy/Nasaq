@@ -6,7 +6,7 @@ Nasaq is a Windows desktop program for private tutors and small tutoring centres
 
 The application itself is written in Arabic and laid out right to left, because that is the language its users teach and invoice in.
 
-The application is titled **نسق — إدارة المدرّس الخصوصي** (Nasaq, private tutor administration), which is the setting the software is built for. The author develops the software; he does not own or operate a tutoring centre. The screenshots below are cropped to the application's content.
+The application is titled **نسق — إدارة المدرّس الخصوصي** (Nasaq, private tutor administration). The screenshots below are cropped to the application's content.
 
 > **This repository documents the product. It does not contain the source code.** Nasaq is proprietary software, licensed per tutor. The source is available on request: see [Licence](#licence).
 
