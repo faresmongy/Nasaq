@@ -105,6 +105,14 @@ The restrictions are enforced in the data layer as well as the interface: a save
 
 The database file itself is not encrypted. Nasaq protects accounts and permissions inside the application, but anyone holding a copy of the `.db` file can read it. The deployment guidance is to turn on BitLocker or device encryption and a Windows account password on every machine, and to keep the second backup folder somewhere safe. In-app database encryption would need SQLCipher, which this version does not use. [docs/security.md](docs/security.md) sets out the password storage and the data-at-rest position in full.
 
+## Technical decisions
+
+- **A Python desktop application with CustomTkinter.** The tutors it is for run Windows laptops, and a desktop application needs no hosting, no monthly bill and no connection.
+- **SQLite in one file.** The whole business fits in a single file that can be copied as a backup and restored by copying it back.
+- **Passwords as PBKDF2-SHA256 with 600,000 iterations**, re-hashed on the next successful sign-in when the parameters change.
+- **Licence keys signed with Ed25519, with only the public key shipped** inside the application, so a customer cannot mint a key from their own copy.
+- **Arabic PDFs through ReportLab with `arabic-reshaper` and `python-bidi`**, because the report card is the one artefact a parent actually sees.
+
 ## Release checklist
 
 Shipping a version of Nasaq means: running the test suite, installing on a clean Windows machine, exercising sign-in, licence activation, recovery key, backup and restore, generating a report card PDF, and signing the installer with a code-signing certificate so Windows does not greet the buyer with a SmartScreen warning.
